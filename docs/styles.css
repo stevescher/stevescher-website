@@ -1,0 +1,170 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #dce4e4;
+  --ink: #16282c;
+  --quiet: #4a5d61;
+  --margin: clamp(1.25rem, 3.4vw, 4rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16282c;
+    --ink: #dce4e4;
+    --quiet: #9fb0b3;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.5 "Schibsted Grotesk", "Helvetica Neue", Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Home: the name runs margin to margin, everything else sits on the bottom edge. */
+.home {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--margin);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+/* The name is 5.23em wide at this weight and spacing, so this fills the line. */
+.home h1 {
+  font-size: calc((100vw - 2 * var(--margin)) / 5.23);
+  font-weight: 560;
+  letter-spacing: -0.045em;
+  line-height: 0.8;
+  margin-left: -0.025em;
+  white-space: nowrap;
+}
+
+.intro {
+  max-width: 31rem;
+  font-size: clamp(1.25rem, 1.65vw, 1.75rem);
+  line-height: 1.36;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+.intro a {
+  white-space: nowrap;
+}
+
+.intro p + p {
+  margin-top: 0.8em;
+}
+
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2.5rem 4rem;
+}
+
+.note {
+  max-width: 17rem;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.note a {
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .home h1 {
+    font-size: calc((100vw - 2 * var(--margin)) / 2.6);
+    line-height: 0.88;
+    white-space: normal;
+  }
+}
+
+/* Text pages: privacy and 404. */
+.page {
+  padding: var(--margin);
+  padding-bottom: 6rem;
+}
+
+.page .home-link {
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  text-decoration-line: none;
+}
+
+.page .home-link:hover {
+  text-decoration-line: underline;
+}
+
+.page main {
+  max-width: 38rem;
+  margin-top: clamp(4rem, 12vh, 8rem);
+}
+
+.page h1 {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-left: -0.04em;
+}
+
+.page h2 {
+  font-size: 1.125rem;
+  font-weight: 640;
+  line-height: 1.35;
+  margin-top: 2.75rem;
+}
+
+.page p {
+  margin-top: 0.75rem;
+}
+
+.page .date {
+  color: var(--quiet);
+  margin-top: 1.25rem;
+  margin-bottom: 2.75rem;
+}
+
+@media print {
+  .home { min-height: 0; }
+}
