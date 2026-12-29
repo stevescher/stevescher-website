@@ -1,4 +1,11 @@
 @font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Schibsted Grotesk";
   src: url("/fonts/schibsted-grotesk.woff2") format("woff2");
   font-weight: 400 900;
@@ -55,70 +62,6 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-/* Home: the name runs margin to margin, everything else sits on the bottom edge. */
-.home {
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: var(--margin);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 4rem;
-}
-
-/* The name is 5.23em wide at this weight and spacing, so this fills the line. */
-.home h1 {
-  font-size: calc((100vw - 2 * var(--margin)) / 5.23);
-  font-weight: 560;
-  letter-spacing: -0.045em;
-  line-height: 0.8;
-  margin-left: -0.025em;
-  white-space: nowrap;
-}
-
-.intro {
-  max-width: 31rem;
-  font-size: clamp(1.25rem, 1.65vw, 1.75rem);
-  line-height: 1.36;
-  letter-spacing: -0.008em;
-  text-wrap: balance;
-}
-
-.intro a {
-  white-space: nowrap;
-}
-
-.intro p + p {
-  margin-top: 0.8em;
-}
-
-.base {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2.5rem 4rem;
-}
-
-.note {
-  max-width: 17rem;
-  color: var(--quiet);
-  font-size: 0.9375rem;
-  line-height: 1.45;
-}
-
-.note a {
-  color: var(--ink);
-}
-
-@media (max-width: 640px) {
-  .home h1 {
-    font-size: calc((100vw - 2 * var(--margin)) / 2.6);
-    line-height: 0.88;
-    white-space: normal;
-  }
-}
-
 /* Text pages: privacy and 404. */
 .page {
   padding: var(--margin);
@@ -167,4 +110,82 @@ a:focus-visible {
 
 @media print {
   .home { min-height: 0; }
+}
+.home{min-height:100svh;padding:var(--margin);display:flex;flex-direction:column}
+.home h1{--n:calc((100vw - 2*var(--margin))/5.23);font-size:var(--n);font-weight:560;letter-spacing:-.045em;line-height:.8;margin-left:-.025em;white-space:nowrap}
+.note{margin-top:auto;padding-top:3rem;color:var(--quiet);font-size:.9375rem;line-height:1.45}.note a{color:var(--ink)}
+.m{text-decoration:none;white-space:nowrap}.m:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+@media(max-width:640px){.home h1{font-size:calc((100vw - 2*var(--margin))/2.6);line-height:.88;white-space:normal}}.lead{margin-top:clamp(2.5rem,7vh,4.5rem);max-width:34em;text-wrap:balance}
+.home main{font-size:clamp(1.25rem,1.75vw,2rem);line-height:1.36;letter-spacing:-.01em}.home main p a:not(.m){white-space:nowrap}.lead .m{font-weight:560}
+.apps{margin-top:clamp(2rem,6vh,4rem)}.apps ul{list-style:none;padding:0;margin:.35em 0 .55em;display:flex;flex-wrap:wrap;gap:.1em .75em;font-size:clamp(1.75rem,3.5vw,4.25rem);letter-spacing:-.03em;line-height:1.3}.apps li .m{font-weight:560}
+.home main svg {
+  width: 1em;
+  height: 1em;
+  padding: 0.15em;
+  border-radius: 0.23em;
+  color: #fff;
+  vertical-align: -0.16em;
+  margin-right: 0.24em;
+}
+
+.home main svg.wide {
+  padding: 0.12em;
+}
+
+.k0 svg {
+  background: #0c1b3d;
+}
+
+.k1 svg {
+  background: #c2410c;
+}
+
+.k2 svg {
+  background: #4f46e5;
+}
+
+.k3 svg {
+  background: #a06c0c;
+}
+
+.k4 svg {
+  background: #1d4ed8;
+}
+
+.k5 svg {
+  background: #c81e3a;
+}
+
+@media (prefers-color-scheme: dark) {
+  .k0 svg {
+    background: #2c4a94;
+  }
+}
+
+/* The Opus TechOps wordmark, in that site's own font and colors. */
+.ot {
+  color: #030a18;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.ot b {
+  color: #315ed8;
+  font-weight: inherit;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ot {
+    color: #dde6f5;
+  }
+
+  .ot b {
+    color: #6b96f8;
+  }
+}
+
+.home main .li svg {
+  padding: 0.19em;
+  background: #0a66c2;
 }
